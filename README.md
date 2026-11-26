@@ -12,6 +12,7 @@ Projeto de estudo de Java full stack, em desenvolvimento.
 | Banco de dados | PostgreSQL |
 | Front-end | Angular 22, TypeScript |
 | Testes | JUnit 5 |
+| Documentação da API | Swagger (springdoc-openapi) |
 
 ## Como funciona
 
@@ -41,6 +42,10 @@ Exemplo de resposta do POST:
   "podeAposentar": true
 }
 ```
+
+## Documentação da API
+
+Com o back-end rodando, a documentação interativa gerada pelo Swagger fica em `http://localhost:8080/swagger-ui.html`. Por ela dá para ver todos os endpoints e testar cada um direto no navegador.
 
 ## Como rodar
 
@@ -89,6 +94,7 @@ Pronto:
 - API REST para criar e listar avaliações
 - Gravação no PostgreSQL com JPA
 - Testes unitários da regra de aposentadoria
+- Documentação da API com Swagger
 - Tela em Angular com a lista de avaliações e o resultado de cada uma
 
 Próximos passos:

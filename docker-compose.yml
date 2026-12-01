@@ -1,0 +1,23 @@
+services:
+  banco:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_DB: aposentabilidade
+      POSTGRES_USER: aposentabilidade
+      POSTGRES_PASSWORD: estudo123
+    volumes:
+      - "dados-banco:/var/lib/postgresql/data"
+
+  backend:
+    build: ./backend
+    restart: on-failure
+    ports:
+      - "8080:8080"
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://banco:5432/aposentabilidade
+      SPRING_DATASOURCE_USERNAME: aposentabilidade
+      SPRING_DATASOURCE_PASSWORD: estudo123
+    depends_on:
+      - banco
+volumes:
+  dados-banco:
